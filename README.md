@@ -47,7 +47,7 @@ Daysemble is in **early development (v0.1.0)** and has no published release yet.
 
 ## 🔨 Build from source
 
-**Requirements:** JDK 17 or newer (CI uses 21) and Android SDK platform 37. The Gradle wrapper downloads Gradle 9.8.2.
+**Requirements:** JDK 17 or newer (CI uses 21) and Android SDK platform 37.1. The Gradle wrapper downloads Gradle 9.8.2.
 
 ```bash
 git clone https://github.com/Fahimofficial/Daysemble.git

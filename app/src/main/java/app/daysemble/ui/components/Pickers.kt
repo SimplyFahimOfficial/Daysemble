@@ -109,7 +109,7 @@ fun DsTimePickerDialog(
                         clockDialSelectedContentColor = c.onInverse,
                         timeSelectorSelectedContainerColor = c.inverse,
                         timeSelectorSelectedContentColor = c.onInverse,
-                        timeSelectorUnselectedContainerColor = c.surfaceVariant,
+                        timeSelectorContainerColor = c.surfaceVariant,
                         periodSelectorSelectedContainerColor = c.inverse,
                         periodSelectorSelectedContentColor = c.onInverse,
                     ),
