@@ -10,6 +10,13 @@ Signing secrets exist only in the `release` environment and are used only by `ci
 `signed-release` job (pushes to main) and `release.yml`'s `build` job (version tags). No workflow
 that runs for pull requests can read them. Fork pull requests get a read-only token and no secrets.
 
+The shared Android workflow uses [Google's Maven Central mirror](https://maven-central.storage-download.googleapis.com/maven2)
+to avoid rate limits on large downloads. The debug step sets the Gradle property
+`robolectricRepository` to that URL. When set, Gradle resolves `org.robolectric` exclusively from
+the mirror, and Robolectric downloads its instrumented Android SDK jars from the same URL.
+Other groups and builds without the property use the regular repositories. The shared workflow
+also downloads Detekt from the mirror and verifies its pinned SHA-256 before executing it.
+
 ## Workflows
 
 | Workflow | Trigger | Purpose | Required for merge / release |

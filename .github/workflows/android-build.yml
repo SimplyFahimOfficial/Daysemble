@@ -12,6 +12,7 @@ permissions:
 env:
   BUILD_TOOLS_VERSION: "36.0.0"
   APP_ID: app.daysemble
+  MAVEN_CENTRAL_MIRROR: https://maven-central.storage-download.googleapis.com/maven2
 
 jobs:
   build:
@@ -48,7 +49,7 @@ jobs:
       - name: Debug build, unit tests and lint
         env:
           # Maven Central rate-limits the large Robolectric artifacts on hosted runners.
-          ORG_GRADLE_PROJECT_robolectricRepository: https://maven-central.storage-download.googleapis.com/maven2
+          ORG_GRADLE_PROJECT_robolectricRepository: ${{ env.MAVEN_CENTRAL_MIRROR }}
         run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
 
       - name: Release build (R8, unsigned) and SBOM
@@ -123,7 +124,7 @@ jobs:
       # Kotlin version, and the CLI only parses sources. Findings already in
       # config/detekt/baseline.xml are reported by Codacy; only new ones fail here.
       - name: Download detekt CLI
-        run: scripts/ci/fetch-tool.sh "https://maven-central.storage-download.googleapis.com/maven2/io/gitlab/arturbosch/detekt/detekt-cli/${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar" "$DETEKT_SHA256" "$RUNNER_TEMP/detekt.jar"
+        run: scripts/ci/fetch-tool.sh "$MAVEN_CENTRAL_MIRROR/io/gitlab/arturbosch/detekt/detekt-cli/${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar" "$DETEKT_SHA256" "$RUNNER_TEMP/detekt.jar"
 
       - name: Run detekt
         run: |

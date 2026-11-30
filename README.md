@@ -47,7 +47,7 @@ Daysemble is in **early development (v0.1.0)** and has no published release yet.
 
 ## 🔨 Build from source
 
-**Requirements:** JDK 17 or newer (CI uses 21) and Android SDK platform 37.1. The Gradle wrapper downloads Gradle 9.8.2.
+**Requirements:** JDK 17 or newer (CI uses 21) and Android SDK platform 37.1. The Gradle wrapper downloads Gradle 9.9.2.
 
 ```bash
 git clone https://github.com/Fahimofficial/Daysemble.git
@@ -75,7 +75,7 @@ More: [CONTRIBUTING.md](CONTRIBUTING.md), [docs/CI_CD.md](docs/CI_CD.md) and the
 | Phone calendars | Android Calendar Provider, read-only (`READ_CALENDAR`) |
 | DI | Manual (`AppContainer`) |
 | Other | ZXing (on-device UPI QR) |
-| Build | Gradle 9.8, AGP 9.5, KSP, CycloneDX SBOM, detekt |
+| Build | Gradle 9.9, AGP 9.5, KSP, CycloneDX SBOM, detekt |
 
 ## 🔐 Privacy
 
