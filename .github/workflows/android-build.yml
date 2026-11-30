@@ -46,6 +46,9 @@ jobs:
           cache-provider: basic
 
       - name: Debug build, unit tests and lint
+        env:
+          # Maven Central rate-limits the large Robolectric artifacts on hosted runners.
+          ORG_GRADLE_PROJECT_robolectricRepository: https://maven-central.storage-download.googleapis.com/maven2
         run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
 
       - name: Release build (R8, unsigned) and SBOM
@@ -120,7 +123,7 @@ jobs:
       # Kotlin version, and the CLI only parses sources. Findings already in
       # config/detekt/baseline.xml are reported by Codacy; only new ones fail here.
       - name: Download detekt CLI
-        run: scripts/ci/fetch-tool.sh "https://repo.maven.apache.org/maven2/io/gitlab/arturbosch/detekt/detekt-cli/${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar" "$DETEKT_SHA256" "$RUNNER_TEMP/detekt.jar"
+        run: scripts/ci/fetch-tool.sh "https://maven-central.storage-download.googleapis.com/maven2/io/gitlab/arturbosch/detekt/detekt-cli/${DETEKT_VERSION}/detekt-cli-${DETEKT_VERSION}-all.jar" "$DETEKT_SHA256" "$RUNNER_TEMP/detekt.jar"
 
       - name: Run detekt
         run: |
