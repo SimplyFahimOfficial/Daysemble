@@ -46,6 +46,9 @@ jobs:
           cache-provider: basic
 
       - name: Debug build, unit tests and lint
+        env:
+          # Maven Central rate-limits the large Robolectric artifacts on hosted runners.
+          ORG_GRADLE_PROJECT_robolectricRepository: https://maven-central.storage-download.googleapis.com/maven2
         run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
 
       - name: Release build (R8, unsigned) and SBOM
