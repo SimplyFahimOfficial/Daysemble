@@ -9,7 +9,11 @@ plugins {
 
 android {
     namespace = "app.daysemble"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "app.daysemble"
