@@ -9,7 +9,11 @@ plugins {
 
 android {
     namespace = "app.daysemble"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "app.daysemble"
@@ -102,6 +106,10 @@ kotlin {
 }
 
 tasks.withType<Test>().configureEach {
+    // Robolectric downloads its Android SDK jars separately from Gradle dependency resolution.
+    providers.gradleProperty("robolectricRepository").orNull?.let {
+        systemProperty("robolectric.dependency.repo.url", it)
+    }
     // Optional override for environments with a read-only home directory (Robolectric caches SDK jars there).
     providers.gradleProperty("testUserHome").orNull?.let { systemProperty("user.home", it) }
     // Opt-in developer visual QA renders (not screenshots; see VisualAuditRender).

@@ -13,7 +13,7 @@ easiest to review.
 
 ## Development setup
 
-You need JDK 17 or newer and the Android SDK with platform 37. Then:
+You need JDK 17 or newer and the Android SDK with platform 37.1. Then:
 
 ```bash
 ./gradlew assembleDebug testDebugUnitTest lintDebug
